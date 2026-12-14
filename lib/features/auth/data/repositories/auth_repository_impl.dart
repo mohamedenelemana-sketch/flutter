@@ -81,7 +81,8 @@ class AuthRepositoryImpl implements AuthRepository {
     return user;
   }
 
-  AppUser _toEntity(User user) => AppUserModel.fromFirebaseUser(user).toEntity();
+  AppUser _toEntity(User user) =>
+      AppUserModel.fromFirebaseUser(user).toEntity();
 
   /// Translates a [FirebaseAuthException] code into a French, user-safe [Failure].
   static Failure mapAuthException(FirebaseAuthException e) {

@@ -24,7 +24,13 @@ void main() {
     });
 
     test('rejects badly formatted emails', () {
-      for (final value in ['ada', 'ada@', 'ada@mail', '@mail.com', 'a b@x.fr']) {
+      for (final value in [
+        'ada',
+        'ada@',
+        'ada@mail',
+        '@mail.com',
+        'a b@x.fr',
+      ]) {
         expect(
           AuthValidators.email(value),
           "Format d'e-mail invalide.",

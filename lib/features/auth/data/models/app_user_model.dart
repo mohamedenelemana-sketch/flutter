@@ -15,6 +15,5 @@ class AppUserModel {
   final String email;
   final String? displayName;
 
-  AppUser toEntity() =>
-      AppUser(id: id, email: email, displayName: displayName);
+  AppUser toEntity() => AppUser(id: id, email: email, displayName: displayName);
 }

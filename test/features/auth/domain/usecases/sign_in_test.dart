@@ -18,16 +18,14 @@ void main() {
   });
 
   test('trims and lowercases the email, then returns the user', () async {
-    when(
-      () => repository.signIn(email: 'ada@mail.com', password: 'secret1'),
-    ).thenAnswer((_) async => user);
+    when(() => repository.signIn(email: 'ada@mail.com', password: 'secret1'))
+        .thenAnswer((_) async => user);
 
     final result = await signIn(email: '  Ada@Mail.com ', password: 'secret1');
 
     expect(result, user);
-    verify(
-      () => repository.signIn(email: 'ada@mail.com', password: 'secret1'),
-    ).called(1);
+    verify(() => repository.signIn(email: 'ada@mail.com', password: 'secret1'))
+        .called(1);
   });
 
   test('rethrows the AuthFailure from the repository', () {

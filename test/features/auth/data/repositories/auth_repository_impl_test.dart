@@ -70,26 +70,29 @@ void main() {
   });
 
   group('register', () {
-    test('creates the account and saves the full name as displayName', () async {
-      when(
-        () => auth.createUserWithEmailAndPassword(
+    test(
+      'creates the account and saves the full name as displayName',
+      () async {
+        when(
+          () => auth.createUserWithEmailAndPassword(
+            email: 'ada@mail.com',
+            password: 'secret1',
+          ),
+        ).thenAnswer((_) async => credential);
+        when(() => user.updateDisplayName('Ada L')).thenAnswer((_) async {});
+        when(() => user.reload()).thenAnswer((_) async {});
+        when(() => auth.currentUser).thenReturn(user);
+
+        final result = await repository.register(
+          fullName: 'Ada L',
           email: 'ada@mail.com',
           password: 'secret1',
-        ),
-      ).thenAnswer((_) async => credential);
-      when(() => user.updateDisplayName('Ada L')).thenAnswer((_) async {});
-      when(() => user.reload()).thenAnswer((_) async {});
-      when(() => auth.currentUser).thenReturn(user);
+        );
 
-      final result = await repository.register(
-        fullName: 'Ada L',
-        email: 'ada@mail.com',
-        password: 'secret1',
-      );
-
-      expect(result.displayName, 'Ada L');
-      verify(() => user.updateDisplayName('Ada L')).called(1);
-    });
+        expect(result.displayName, 'Ada L');
+        verify(() => user.updateDisplayName('Ada L')).called(1);
+      },
+    );
 
     test('translates email-already-in-use into a French AuthFailure', () {
       when(
@@ -121,8 +124,14 @@ void main() {
         AuthRepositoryImpl.mapAuthException(FirebaseAuthException(code: code));
 
     test('maps every known code to a French message', () {
-      expect(map('wrong-password').message, 'E-mail ou mot de passe incorrect.');
-      expect(map('user-not-found').message, 'E-mail ou mot de passe incorrect.');
+      expect(
+        map('wrong-password').message,
+        'E-mail ou mot de passe incorrect.',
+      );
+      expect(
+        map('user-not-found').message,
+        'E-mail ou mot de passe incorrect.',
+      );
       expect(map('invalid-email').message, 'Adresse e-mail invalide.');
       expect(map('weak-password'), isA<AuthFailure>());
       expect(map('user-disabled').message, 'Ce compte a été désactivé.');
