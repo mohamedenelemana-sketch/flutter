@@ -25,18 +25,18 @@ Each student has a real account (Firebase Authentication, email + password) and 
 
 **Signup (`/register`)**
 - [ ] **AC1** — Given a valid full name, email and password, when I tap *Créer mon compte*, then an account is created in Firebase Authentication, the full name is saved as the user's `displayName` (Firebase Auth profile), and I land on `/subjects`. **No other data is stored** (no Firestore).
-- [ ] **AC2** — Given an email already in use, when I submit, then I see « Cette adresse e-mail est déjà utilisée. » and stay on the page.
-- [ ] **AC3** — Given an invalid field, when I submit, then the field shows its error under it and **no network call is made**.
+- [x] **AC2** — Given an email already in use, when I submit, then I see « Cette adresse e-mail est déjà utilisée. » and stay on the page.
+- [x] **AC3** — Given an invalid field, when I submit, then the field shows its error under it and **no network call is made**.
 
 **Login (`/login`)**
 - [ ] **AC4** — Given correct credentials, when I tap *Se connecter*, then I am signed in with Firebase Authentication and land on `/subjects`.
-- [ ] **AC5** — Given wrong credentials, then I see « E-mail ou mot de passe incorrect. » (never which one is wrong).
-- [ ] **AC6** — While a request is running (login **and** signup), the button shows a progress indicator and is disabled: no double submission.
+- [x] **AC5** — Given wrong credentials, then I see « E-mail ou mot de passe incorrect. » (never which one is wrong).
+- [x] **AC6** — While a request is running (login **and** signup), the button shows a progress indicator and is disabled: no double submission.
 
 **Forms (both screens) — mandatory implementation constraints**
-- [ ] **AC7** — Each form is a `Form` widget driven by a `GlobalKey<FormState>`.
-- [ ] **AC8** — Every `TextFormField` has a `validator` **and** an `onSaved`. Values sent to Firebase come from `onSaved` only: no `TextEditingController` is read to build the request.
-- [ ] **AC9** — Submit order is `validate()` → if valid `save()` → Cubit → use case → Firebase. If `validate()` fails, nothing is called.
+- [x] **AC7** — Each form is a `Form` widget driven by a `GlobalKey<FormState>`.
+- [x] **AC8** — Every `TextFormField` has a `validator` **and** an `onSaved`. Values sent to Firebase come from `onSaved` only: no `TextEditingController` is read to build the request.
+- [x] **AC9** — Submit order is `validate()` → if valid `save()` → Cubit → use case → Firebase. If `validate()` fails, nothing is called.
 
 **Session**
 - [ ] **AC10** — Given I was signed in, when I restart the app, then I open on `/subjects` without seeing `/login`.
@@ -44,7 +44,7 @@ Each student has a real account (Firebase Authentication, email + password) and 
 - [ ] **AC12** — On the home screen, *Se déconnecter* signs me out and I land on `/login`.
 
 **Errors**
-- [ ] **AC13** — Every `FirebaseAuthException` code is translated into a readable French message (§ 7). A raw exception / stack trace is **never** shown on screen.
+- [x] **AC13** — Every `FirebaseAuthException` code is translated into a readable French message (§ 7). A raw exception / stack trace is **never** shown on screen.
 
 ## 4. UI
 
@@ -114,6 +114,11 @@ Login only checks password "not empty" + ≥ 6 (same rules), so that obviously i
 - Forgot password, profile screen / edit display name (former AC9–AC12) — next iteration.
 - Password confirmation field (signup is limited to 3 fields).
 - Google/Apple sign-in, email verification gate, account deletion, profile photo upload.
+
+## Implementation status
+
+- Ticked criteria are covered by automated tests (`flutter test`).
+- AC1, AC4, AC10, AC11, AC12 are implemented; they need a real Firebase project, so they are checked manually on a device (demo video / screenshots), then ticked.
 
 ## 10. Open questions
 
